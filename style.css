@@ -1,56 +1,106 @@
+
+/* Body */
 body {
     margin: 0;
-    font-family: Arial;
-
+    font-family: Arial, sans-serif;
+    background-color: #f4f6fb;
 }
 
-.main {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 50px;
-    min-height: calc(100vh-110vh);
-}
-
+/* Header */
 header {
     background-color: #2563eb;
     color: white;
-    padding: 15px;
+    padding: 15px 30px;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
+/* Logo */
 .logo img {
     width: 80px;
     height: 80px;
-    border-radius:
-        50%;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
+/* Navigation */
 nav a {
-
     color: rgb(247, 243, 243);
-    /* text-decoration: none; */
     text-decoration: none;
     margin: 15px;
+    font-size: 16px;
+    font-weight: bold;
 }
 
+nav a:hover {
+    color: #ffdf70;
+}
 
+/* Main */
+.main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 110px);
+    text-align: center;
+    padding: 20px;
+}
+
+/* Container */
 .container {
     background-color: white;
-    padding: 30px;
-    width: 320px;
+    padding: 40px;
+    width: 500px;
     border-radius: 10px;
-    margin-top: 50px;
+    margin-top: 30px;
     box-shadow: 0 0 10px rgb(128, 128, 128);
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+    color: #2563eb;
+    font-size: 35px;
+    margin-bottom: 15px;
 }
 
 h2 {
     text-align: center;
-    color: #2563eb;
+    color: #697388;
 }
 
+/* Paragraph */
+.container p {
+    color: #a04747;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.buttons a {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #373a41;
+    color: white;
+    text-decoration: none;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.buttons a:hover {
+    background-color: #2563eb;
+    transform: translateY(-3px);
+}
+
+/* Input */
 input {
     width: 100%;
     padding: 10px;
@@ -60,6 +110,7 @@ input {
     box-sizing: border-box;
 }
 
+/* Button */
 button {
     width: 100%;
     padding: 10px;
@@ -73,4 +124,32 @@ button {
 
 button:hover {
     background-color: #2563eb;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 7px;
+        font-size: 14px;
+    }
+
+    .container {
+        width: 90%;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
 }
