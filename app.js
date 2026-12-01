@@ -1,68 +1,102 @@
 
+// =================================
+// REGISTRATION FORM
+// =================================
+
 const form = document.getElementById("registerForm");
 
-form.addEventListener("submit", function (event) {
+if (form) {
 
-    event.preventDefault();
+    form.addEventListener("submit", function (event) {
 
-    let name = document.getElementById("fullname").value.trim();
-    let email = document.getElementById("email").value.trim();
-    let mobile = document.getElementById("mobile").value.trim();
-    let password = document.getElementById("password").value;
+        event.preventDefault();
 
-    // Name Validation
-    if (name === "") {
-        alert("Please Enter Your  Name");
-        return;
-    }
+        let name = document.getElementById("fullname").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let mobile = document.getElementById("mobile").value.trim();
+        let password = document.getElementById("password").value;
 
-    // Email Validation
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        alert("Please Enter Valid Email");
-        return;
-    }
+        // Name Validation
+        if (name === "") {
+            alert("Please Enter Your Name");
+            return;
+        }
 
-    // Mobile Validation
-    if (!/^[0-9]{10}$/.test(mobile)) {
-        alert("Mobile Number Must Be 10 Digits");
-        return;
-    }
+        // Email Validation
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            alert("Please Enter Valid Email");
+            return;
+        }
 
-    // Password Validation
-    if (password.length <= 8) {
-        alert("Password Must Be At Least 8 Characters");
-        return;
-    }
+        // Mobile Validation
+        if (!/^[0-9]{10}$/.test(mobile)) {
+            alert("Mobile Number Must Be 10 Digits");
+            return;
+        }
 
-    // Success Message
-    alert("Registration Successful! Please Login.");
+        // Password Validation
+        if (password.length < 8) {
+            alert("Password Must Be At Least 8 Characters");
+            return;
+        }
 
-    // Go To Login Page
-    window.location.href = "login.html";
+        // Save Registration Details
+        localStorage.setItem("registeredName", name);
+        localStorage.setItem("registeredEmail", email);
+        localStorage.setItem("registeredMobile", mobile);
+        localStorage.setItem("registeredPassword", password);
 
-});
+        alert("Registration Successful! Please Login.");
+
+        // Redirect to Login Page
+        window.location.href = "login.html";
+
+    });
+
+}
 
 
-// login form
+// =================================
+// LOGIN FORM
+// =================================
 
-const from1 = document.getElementById("loginForm");
-from1.addEventListener("submit", function (event) {
-    event.preventDefault();
+const loginForm = document.getElementById("loginForm");
 
-    let email = document.getElementById("email").value.trim();
-    let password = document.getElementById("password").value;
+if (loginForm) {
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        alert("Please Enter Valid Email");
-        return;
-    }
-    if (password.length < 8) {
-        alert("incorect password");
-        return;
+    loginForm.addEventListener("submit", function (event) {
 
-    }
-    alert("Login succesful!")
+        event.preventDefault();
 
-    window.location.href = "home.html";
+        let email = document.getElementById("email").value.trim();
+        let password = document.getElementById("password").value;
 
-});
+        // Email Validation
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            alert("Please Enter Valid Email");
+            return;
+        }
+
+        // Password Validation
+        if (password.length < 8) {
+            alert("Password Must Be At Least 8 Characters");
+            return;
+        }
+
+        // Check Registered Details
+        let registeredEmail = localStorage.getItem("registeredEmail");
+        let registeredPassword = localStorage.getItem("registeredPassword");
+
+       if (email === registeredEmail && password === registeredPassword) {
+
+    alert("Login Successful!");
+
+    console.log("Redirecting to Home Page...");
+    console.log("Home URL:", new URL("home.html", window.location.href).href);
+
+    window.location.href = new URL("home.html", window.location.href).href;
+
+}
+    });
+
+}

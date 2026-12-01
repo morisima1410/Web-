@@ -1,6 +1,10 @@
+
+<!DOCTYPE html>
 <html>
-<title>Welcome Login page </title>
-<link rel="stylesheet" href="style.css">
+<head>
+    <title>Welcome Login Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 
 <body>
 
@@ -8,32 +12,42 @@
         <div class="logo">
             <img src="logo.png" alt="logo">
         </div>
+
         <nav>
-            <a href="index.html">home</a>
-            <a href="about.html">about</a>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
             <a href="login.html">Login</a>
             <a href="register.html">Register</a>
-            <a href="index.html">logout</a>
-
+            <a href="index.html">Logout</a>
         </nav>
     </header>
+
     <div class="main">
         <div class="container">
             <div class="h2">
-                <h2>login</h2>
+                <h2>Login</h2>
             </div>
+
             <form id="loginForm">
-                <div class="input">
-                <input type="email" placeholder="email" required>
-                <input type="password" placeholder="password" required>
-                <button type="submit">login</button>
-                </div>
+
+                <input type="email" id="email"
+                placeholder="Enter Email" required>
+
+                <input type="password" id="password"
+                placeholder="Enter Password" required>
+
+                <button type="submit">Login</button>
+
             </form>
-
         </div>
-
     </div>
-    <script src="app.js"></script>
-    </body>
 
+    <script src="script.js"></script>
+    <script src="./script.js"></script>
+<script>
+console.log("JavaScript Loaded Successfully");
+console.log("Login Form:", document.getElementById("loginForm"));
+</script>
+
+</body>
 </html>
