@@ -1,0 +1,70 @@
+<script>
+
+    let name = "sima";
+    function sayhello() {
+        console.log("hello:-", name);
+
+    }
+    sayhello();
+    console.log(name);
+
+
+    function greet() {
+
+        let message = "Good Morning";
+        console.log("MESSAGE :-", message);
+
+
+    }
+    greet();
+    // console.log(message);
+
+
+
+
+    {
+        let x = 10;
+        console.log("X:-", x)
+        const y = 20;
+        console.log("Y:-", y);
+        var z = 30;
+        console.log("Z:-", z);
+    }
+
+    // console.log(x);
+    // console.log(y);
+    console.log(z);
+
+
+
+    function outer() {
+        let outerVar = "Outer Variable";
+        function inner() {
+            console.log(outerVar);
+
+        }
+        inner();
+    }
+    outer();
+
+
+
+
+    function outer(){
+        let count=0;
+
+        return function inner(){
+            count++;
+            console.log("Count:-",count);
+
+        };
+
+    }
+    let counter1=outer();
+    counter1();
+    counter1();
+    counter1();
+    let counter2=outer();
+    counter2();
+    counter2();
+</script>
