@@ -17,7 +17,7 @@
 
     // }
     // greet();
-    // // console.log(message);
+    // console.log(message);
 
 
 
@@ -64,27 +64,29 @@
     // counter1();
     // counter1();
     // counter1();
+    // counter1();
+    // counter1();
     // let counter2 = outer();
     // counter2();
     // counter2();
 
 
-//  DATE:7/12/2026
+    //  DATE:7/12/2026
 
     // let name = "sima";
     // let age = 19;
     // console.log(`my name is ${name} and I  am ${age} years.`);
 
 
-   
-    try {
-        let num = 10 / 0;
-        console.log("Result:-", num);
-        let result = undefinedVariable;
-    }
-    catch (err) {
-        console.log("Error:-", err.message);
-    }
+
+    // try {
+    //     let num = 10 / 0;
+    //     console.log("Result:-", num);
+    //     let result = undefinedVariable;
+    // }
+    // catch (err) {
+    //     console.log("Error:-", err.message);
+    // }
     // finally{
     //     console.log("Finally block executed");
     // }
@@ -139,23 +141,80 @@
 
 
 
-        function fetchData(){
-            return new Promise((resolve,reject)=>{
-                setTimeout(()=>{
-                    let success=true;
-                    if(success) resolve("Data fetched successfully!");
-                    else reject("Error while fetching data!");
-                },2000);
-            });
-        }
-        async function getUser(){
-            console.log("Fetching user data...");
-            let data=await fetchData();
-            console.log(data);
-            console.log("Done!");
-        }
-        getUser();
+    // function fetchData(){
+    //     return new Promise((resolve,reject)=>{
+    //         setTimeout(()=>{
+    //             let success=true;
+    //             if(success) resolve("Data fetched successfully!");
+    //             else reject("Error while fetching data!");
+    //         },2000);
+    //     });
+    // }
+    // async function getUser(){
+    //     console.log("Fetching user data...");
+    //     let data=await fetchData();
+    //     console.log(data);
+    //     console.log("Done!");
+    // }
+    // getUser();
 
+
+
+    let now = new Date();
+    console.log("Current Date and Time:-", now.toString());
+
+
+    let date = new Date("8-12-2026")
+    console.log("Specific Date:-", date.toString());
+
+    let date1 = new Date(2026, 12, 8, 10, 30, 0);
+    console.log("Specific Date and Time:-", date1.toString());
+
+
+    let date2 = new Date(0);
+    console.log("Epoch Date:-", date2.toString());
+
+
+
+    console.log("Year:-", now.getFullYear());
+
+    console.log("Month:-", now.getMonth());
+
+
+    console.log("Date:-", now.getDate());
+    console.log("Day:-", now.getDay());
+    console.log("Hours:-", now.getHours());
+    console.log("Minutes:-", now.getMinutes());
+    console.log("Seconds:-", now.getSeconds());
+    console.log("Milliseconds:-", now.getMilliseconds());
+    console.log("Time:-", now.getTime());
+
+
+
+
+    console.log("full Year:-", now.setFullYear(2027));
+    console.log("Month:-", now.setMonth(11));
+    console.log("Date:-", now.setDate(25)); 
+    console.log("Hours:-", now.setHours(15));
+    console.log("Minutes:-", now.setMinutes(45));
+    console.log("Seconds:-", now.setSeconds(30));
+    console.log("Milliseconds:-", now.setMilliseconds(500));
+    console.log("Time:-", now.setTime(2000000000000));
+
+
+
+
+    console.log(Math.round(4.9));
+
+    console.log(Math.floor(4.9));
+    console.log(Math.ceil(4.1));
+    console.log(Math.trunc(4.9));
+    console.log(Math.pow(2, 3));
+    console.log(Math.sqrt(16));
+    console.log(Math.abs(-10));
+    console.log(Math.min(5, 10, 2, 8));
+    console.log(Math.max(5, 10, 2, 8));
+    console.log(Math.random());
 
 
 </script>
